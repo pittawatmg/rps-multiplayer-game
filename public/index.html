@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เป่ายิงชุบ Multiplayer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="card">
+      <h1>เป่ายิงชุบ Multiplayer</h1>
+      <p class="muted">เล่น 2 คน โดยใช้รหัสห้องเดียวกัน</p>
+
+      <div id="joinBox">
+        <input id="nameInput" placeholder="ชื่อผู้เล่น" maxlength="16" />
+        <input id="roomInput" placeholder="รหัสห้อง เช่น ABC123" maxlength="12" />
+        <button id="joinBtn">เข้าห้อง</button>
+      </div>
+
+      <div id="gameBox" class="hidden">
+        <h2>ห้อง: <span id="roomCodeText"></span></h2>
+        <p id="roundText">รอบที่ 1</p>
+
+        <div id="players" class="players"></div>
+
+        <div class="choices">
+          <button data-choice="rock">✊<br />ค้อน</button>
+          <button data-choice="paper">✋<br />กระดาษ</button>
+          <button data-choice="scissors">✌️<br />กรรไกร</button>
+        </div>
+
+        <div id="result" class="result"></div>
+        <div id="log" class="log"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
